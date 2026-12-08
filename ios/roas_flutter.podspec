@@ -12,7 +12,7 @@ Pod::Spec.new do |s|
     handling, and persisted retry queue a pure-Swift app gets. No tracking
     logic is reimplemented here.
   DESC
-  s.homepage         = 'https://github.com/harsh-vasundhara/roas-sensor-flutter'
+  s.homepage         = 'https://github.com/ROASSensor/roas-flutter-sdk'
   s.license          = { :type => 'Proprietary', :text => 'Copyright Vasundhara Infotech LLP. All rights reserved.' }
   s.author           = { 'ROASSensor' => 'support@roassensor.com' }
   s.source           = { :path => '.' }
@@ -20,12 +20,12 @@ Pod::Spec.new do |s|
   s.dependency 'Flutter'
 
   # RoasSensor now has a real home and a real tag:
-  #   https://github.com/rishabhrk2345/Roas-ios-SDK  (tag 0.1.15)
+  #   https://github.com/ROASSensor/roas-ios-sdk  (tag 0.1.15)
   # It is NOT on the CocoaPods trunk, though, and a podspec cannot name a git
   # source for its own dependency. So the consuming APP still has to say where
   # it comes from, in its own ios/Podfile:
   #
-  #   pod 'RoasSensor', :git => 'https://github.com/rishabhrk2345/Roas-ios-SDK.git', :tag => '0.1.15'
+  #   pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
   #
   # Without that line `pod install` fails with "Unable to find a specification
   # for RoasSensor", which reads like a broken plugin and is really a missing

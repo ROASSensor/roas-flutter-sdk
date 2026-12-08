@@ -24,8 +24,8 @@ version: 0.1.12
 # SDK this wraps — which sends anyone following it to a repo with no Dart in it,
 # and no `ref:` that resolves as a Flutter dependency. That is the exact wrong
 # turn to leave in a package whose install step is a git dependency on itself.
-homepage: https://github.com/harsh-vasundhara/roas-sensor-flutter
-repository: https://github.com/harsh-vasundhara/roas-sensor-flutter
+homepage: https://github.com/ROASSensor/roas-flutter-sdk
+repository: https://github.com/ROASSensor/roas-flutter-sdk
 
 # Raised from Dart 3.0 / Flutter 3.10 by the Built-in Kotlin migration: the
 # `kotlin { compilerOptions { … } }` DSL in android/build.gradle needs KGP 2.x,

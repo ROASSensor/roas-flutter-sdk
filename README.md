@@ -92,7 +92,7 @@ In the Flutter app's `pubspec.yaml`:
 dependencies:
   roas_flutter:
     git:
-      url: https://github.com/harsh-vasundhara/roas-sensor-flutter.git
+      url: https://github.com/ROASSensor/roas-flutter-sdk.git
       ref: main
 ```
 
@@ -108,7 +108,7 @@ also works:
 ```yaml
 dependencies:
   roas_flutter:
-    path: ../roas-sensor-flutter   # adjust to wherever you place this folder
+    path: ../roas-flutter-sdk   # adjust to wherever you place this folder
 ```
 
 ### iOS-specific setup
@@ -140,7 +140,7 @@ from (`pod install` fails with "Unable to find a specification for RoasSensor"
 otherwise, which reads like a broken plugin and is really a missing source):
 
 ```ruby
-pod 'RoasSensor', :git => 'https://github.com/rishabhrk2345/Roas-ios-SDK.git', :tag => '0.1.15'
+pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
 ```
 
 `example/ios/Podfile` already carries that line — copy it from there. Pin a
