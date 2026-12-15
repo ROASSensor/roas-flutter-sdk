@@ -56,6 +56,7 @@ void main() {
         appSecret: 'shh',
         metaAppId: '1234567890',
         requestTrackingAuthorization: false,
+        observePurchases: true,
       );
 
       expect(calls, hasLength(1));
@@ -67,6 +68,7 @@ void main() {
         'appSecret': 'shh',
         'metaAppId': '1234567890',
         'requestTrackingAuthorization': false,
+        'observePurchases': true,
       });
     });
 
@@ -80,6 +82,7 @@ void main() {
         'appSecret': null,
         'metaAppId': null,
         'requestTrackingAuthorization': true,
+        'observePurchases': false,
       });
     });
   });

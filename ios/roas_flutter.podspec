@@ -3,7 +3,7 @@ Pod::Spec.new do |s|
   # Tracks pubspec.yaml. It had drifted (0.1.2 against a 0.1.3 pubspec), which
   # makes `pod install` resolve a version that names a different plugin release
   # than the Dart side claims to be.
-  s.version          = '0.1.13'
+  s.version          = '0.1.14'
   s.summary          = 'Flutter bridge for the ROASSensor iOS tracking SDK.'
   s.description      = <<-DESC
     Thin Flutter bridge to the native RoasSensor iOS SDK (install attribution,
@@ -20,12 +20,12 @@ Pod::Spec.new do |s|
   s.dependency 'Flutter'
 
   # RoasSensor now has a real home and a real tag:
-  #   https://github.com/ROASSensor/roas-ios-sdk  (tag 0.1.15)
+  #   https://github.com/ROASSensor/roas-ios-sdk  (tag 0.1.16)
   # It is NOT on the CocoaPods trunk, though, and a podspec cannot name a git
   # source for its own dependency. So the consuming APP still has to say where
   # it comes from, in its own ios/Podfile:
   #
-  #   pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
+  #   pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.16'
   #
   # Without that line `pod install` fails with "Unable to find a specification
   # for RoasSensor", which reads like a broken plugin and is really a missing
@@ -45,7 +45,10 @@ Pod::Spec.new do |s|
   # conflict rather than shipping that crash. (0.1.10 added the
   # PrivacyInfo.xcprivacy App Store Connect requires; 0.1.9 the
   # verifyPurchase(transactionId:) RoasFlutterPlugin.swift calls.)
-  s.dependency 'RoasSensor', '~> 0.1.15'
+  # 0.1.16 is the floor as of plugin 0.1.14: RoasFlutterPlugin.swift passes
+  # Roas.configure(observePurchases:), which 0.1.15 does not have, so an older
+  # tag would fail to compile the plugin rather than resolve.
+  s.dependency 'RoasSensor', '~> 0.1.16'
 
   s.platform = :ios, '14.0'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }

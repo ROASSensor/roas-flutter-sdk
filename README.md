@@ -140,7 +140,7 @@ from (`pod install` fails with "Unable to find a specification for RoasSensor"
 otherwise, which reads like a broken plugin and is really a missing source):
 
 ```ruby
-pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.15'
+pod 'RoasSensor', :git => 'https://github.com/ROASSensor/roas-ios-sdk.git', :tag => '0.1.16'
 ```
 
 `example/ios/Podfile` already carries that line — copy it from there. Pin a
@@ -258,6 +258,24 @@ typed as a UUID, Play's `obfuscatedAccountId` is a free string.
 Skip it and the sale arrives with nothing tying it to an ad click. The revenue
 still lands, the spend still counts, and ROAS reads *low* — the campaign looks
 dead when it is working.
+
+### iOS: report every purchase automatically (`observePurchases`)
+
+```dart
+await Roas.initialize(
+  publicKey: 'YOUR_PUBLIC_KEY',
+  baseUrl: 'https://core.roassensor.com',
+  observePurchases: true,   // iOS 15+, native RoasSensor 0.1.16+; ignored on Android
+);
+```
+
+The native SDK then watches the App Store and reports each purchase and
+renewal itself, however it was made: `in_app_purchase`, raw StoreKit, or
+**RevenueCat**, which cannot set an `appAccountToken` and otherwise delivers
+every sale with no install behind it. Only the transaction id is sent; the
+amount is the one Apple reports. It needs the App Store **In-App Purchase key**
+selected on the app's Revenue tab, never finishes a transaction, and reports
+only purchases made after it was switched on for that install. Off by default.
 
 ### iOS: the App Store purchase path, end to end
 
@@ -421,7 +439,7 @@ hit them:
 | `IPHONEOS_DEPLOYMENT_TARGET = 14.0` in the project | the same complaint again, at build time instead |
 | `NSUserTrackingUsageDescription` in Info.plist | iOS **terminates the app** when the ATT prompt fires without it |
 
-The `pod 'RoasSensor', :git => …, :tag => '0.1.15'` line is in the Podfile too —
+The `pod 'RoasSensor', :git => …, :tag => '0.1.16'` line is in the Podfile too —
 that one is not optional for any consuming app, so copy it into yours.
 
 Same `publicKey`/`baseUrl` values as `sample/MainActivity.kt` in the native

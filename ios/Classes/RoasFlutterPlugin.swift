@@ -38,20 +38,25 @@ public class RoasFlutterPlugin: NSObject, FlutterPlugin {
             // Defaults to true to match Roas.configure, so an app that never
             // passes the flag behaves exactly as before.
             let ask = args["requestTrackingAuthorization"] as? Bool ?? true
+            // Off unless Dart says so, matching Roas.configure: an app upgrading the
+            // plugin must not start asking us about purchases it has no key for.
+            let observePurchases = args["observePurchases"] as? Bool ?? false
             if let baseUrl = args["baseUrl"] as? String {
                 Roas.configure(
                     publicKey: publicKey,
                     customerUserId: customerUserId,
                     requestTrackingAuthorization: ask,
                     appSecret: appSecret,
-                    baseUrl: baseUrl
+                    baseUrl: baseUrl,
+                    observePurchases: observePurchases
                 )
             } else {
                 Roas.configure(
                     publicKey: publicKey,
                     customerUserId: customerUserId,
                     requestTrackingAuthorization: ask,
-                    appSecret: appSecret
+                    appSecret: appSecret,
+                    observePurchases: observePurchases
                 )
             }
             result(nil)

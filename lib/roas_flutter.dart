@@ -105,6 +105,14 @@ class Roas {
   /// identity key an iOS install can carry. Pass false and call
   /// [requestTracking] yourself after a priming screen; the SDK binds the IDFA
   /// at that point either way, so deferring costs nothing.
+  /// [observePurchases] (**iOS only**, iOS 15+, native 0.1.16+) makes the SDK
+  /// watch the App Store and report every purchase and renewal itself, however
+  /// it was made — StoreKit, `in_app_purchase`, or RevenueCat, which cannot set
+  /// an `appAccountToken` — so each sale is tied to its install. Only the
+  /// transaction id is sent; the amount is Apple's. It needs the App Store
+  /// In-App Purchase key selected on the app's Revenue tab, never finishes a
+  /// transaction, and reports only purchases made after it was switched on for
+  /// that install. Off by default. Ignored on Android.
   static Future<void> initialize({
     required String publicKey,
     String? customerUserId,
@@ -112,6 +120,7 @@ class Roas {
     String? appSecret,
     String? metaAppId,
     bool requestTrackingAuthorization = true,
+    bool observePurchases = false,
   }) {
     if (!_supportsNativeChannel) return Future<void>.value();
     return _channel.invokeMethod<void>('initialize', {
@@ -121,6 +130,7 @@ class Roas {
       'appSecret': appSecret,
       'metaAppId': metaAppId,
       'requestTrackingAuthorization': requestTrackingAuthorization,
+      'observePurchases': observePurchases,
     });
   }
 
