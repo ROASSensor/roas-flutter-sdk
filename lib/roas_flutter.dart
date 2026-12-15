@@ -321,6 +321,27 @@ class Roas {
     return _channel.invokeMethod<void>('handleDeepLink', {'url': url});
   }
 
+  /// Registers the device's push token so uninstalls can be measured.
+  ///
+  /// Pass the **FCM registration token on Android** and the **APNs device
+  /// token on iOS** (hex text), and call it again whenever the token changes:
+  ///
+  /// ```dart
+  /// final token = Platform.isIOS
+  ///     ? await FirebaseMessaging.instance.getAPNSToken()
+  ///     : await FirebaseMessaging.instance.getToken();
+  /// if (token != null) await Roas.registerPushToken(token);
+  /// FirebaseMessaging.instance.onTokenRefresh.listen((_) { /* same again */ });
+  /// ```
+  ///
+  /// Nothing is shown to the user and no notification permission is needed
+  /// for this. On iOS an FCM token is refused (`INVALID_ARG`): Apple's service
+  /// only knows its own device token. A blank [token] is ignored.
+  static Future<void> registerPushToken(String token) {
+    if (!_supportsNativeChannel || token.trim().isEmpty) return Future<void>.value();
+    return _channel.invokeMethod<void>('registerPushToken', {'token': token.trim()});
+  }
+
   /// Controls how much the native SDK writes to Logcat (Android) / the
   /// console (iOS). Defaults to [RoasLogLevel.error] on the native side —
   /// quiet in a release build, but enough to see a device that can never

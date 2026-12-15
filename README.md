@@ -220,6 +220,23 @@ await Roas.setGoogleConsent(adUserData: true, adPersonalization: false);
 A person who declines `adUserData` is never sent to Google. For people in those regions nothing is sent
 until **both** answers have been given. It is a no-op on iOS, and independent of any other consent choice.
 
+### Uninstall measurement (plugin 0.1.13+, optional)
+
+Give the SDK the device's push token and ROAS Sensor can estimate uninstalls: a daily check asks Firebase
+(Android) or Apple (iOS) whether the token is still alive. Pass the **FCM registration token on Android**
+and the **APNs device token on iOS** (hex text), and call it again whenever the token changes:
+
+```dart
+final token = Platform.isIOS
+    ? await FirebaseMessaging.instance.getAPNSToken()
+    : await FirebaseMessaging.instance.getToken();
+if (token != null) await Roas.registerPushToken(token);
+```
+
+Nothing is shown to the user. On iOS a Firebase token is refused (`INVALID_ARG`), because Apple's service
+only knows its own device token. A blank token is ignored. The panel also needs your Firebase service
+account (Android) or APNs key (iOS) on the app's SDK tab before any uninstall is counted.
+
 ### Binding a purchase to the install (do this, or revenue is orphaned)
 
 Attribution needs the purchase to carry an id resolvable back to the install.

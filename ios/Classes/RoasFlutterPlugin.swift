@@ -145,6 +145,23 @@ public class RoasFlutterPlugin: NSObject, FlutterPlugin {
             Roas.handleDeepLink(url)
             result(nil)
 
+        case "registerPushToken":
+            // The APNs device token as hex text (see `Roas.registerPushToken` in Dart).
+            guard
+                let args = call.arguments as? [String: Any],
+                let text = args["token"] as? String,
+                let token = roasApnsTokenData(fromHex: text)
+            else {
+                result(FlutterError(
+                    code: "INVALID_ARG",
+                    message: "On iOS pass the APNs device token as hex text, not an FCM token",
+                    details: nil
+                ))
+                return
+            }
+            Roas.registerPushToken(token)
+            result(nil)
+
         case "setLogLevel":
             let args = call.arguments as? [String: Any]
             let levelName = (args?["level"] as? String) ?? "ERROR"
@@ -198,4 +215,22 @@ private class RoasDeliveryStreamHandler: NSObject, FlutterStreamHandler {
         sink = nil
         return nil
     }
+}
+
+/// An APNs device token given as hex text ("a1b2…", any case, spaces and angle
+/// brackets tolerated, as older `description` strings carried them) → its bytes,
+/// or nil when it is not hex. An FCM registration token is not hex, so passing
+/// one on iOS is refused rather than stored as a token Apple would never accept.
+func roasApnsTokenData(fromHex text: String) -> Data? {
+    let hex = text.filter { !$0.isWhitespace && $0 != "<" && $0 != ">" }
+    guard !hex.isEmpty, hex.count % 2 == 0 else { return nil }
+    var data = Data(capacity: hex.count / 2)
+    var index = hex.startIndex
+    while index < hex.endIndex {
+        let next = hex.index(index, offsetBy: 2)
+        guard let byte = UInt8(hex[index..<next], radix: 16) else { return nil }
+        data.append(byte)
+        index = next
+    }
+    return data
 }

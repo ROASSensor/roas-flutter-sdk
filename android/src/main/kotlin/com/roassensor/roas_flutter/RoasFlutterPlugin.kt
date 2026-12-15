@@ -193,6 +193,17 @@ class RoasFlutterPlugin : FlutterPlugin, MethodCallHandler {
                 result.success(null)
             }
 
+            "registerPushToken" -> {
+                // The FCM registration token; the native SDK ignores a blank one.
+                val token = call.argument<String>("token")
+                if (token.isNullOrBlank()) {
+                    result.error("MISSING_ARG", "token is required", null)
+                    return
+                }
+                Roas.registerPushToken(token)
+                result.success(null)
+            }
+
             "setLogLevel" -> {
                 val level = call.argument<String>("level")
                     ?.let { runCatching { RoasLogLevel.valueOf(it) }.getOrNull() }

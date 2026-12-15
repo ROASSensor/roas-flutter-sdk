@@ -166,6 +166,16 @@ void main() {
     expect(calls.single.arguments, {'url': url});
   });
 
+  test('registerPushToken forwards the trimmed token and skips a blank one', () async {
+    await Roas.registerPushToken('  fcm-token-123  ');
+    expect(calls.single.method, 'registerPushToken');
+    expect(calls.single.arguments, {'token': 'fcm-token-123'});
+
+    calls.clear();
+    await Roas.registerPushToken('   ');
+    expect(calls, isEmpty);
+  });
+
   test('setLogLevel uppercases the level name to match the native enum', () async {
     await Roas.setLogLevel(RoasLogLevel.debug);
 
@@ -247,6 +257,7 @@ void main() {
       await Roas.identify(email: 'buyer@example.com');
       await Roas.track(RoasEvent.addToCart);
       await Roas.handleDeepLink('https://example.com?rsclid=x');
+      await Roas.registerPushToken('token');
       await Roas.verifyPurchase(transactionId: '1');
       await Roas.setLogLevel(RoasLogLevel.debug);
       await Roas.requestTracking();
